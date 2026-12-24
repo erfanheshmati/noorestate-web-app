@@ -9,12 +9,134 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-navy: #192f53;
+  --color-gold: #d7a640;
+  --color-sand: #faf8f2;
   --font-sans: var(--font-vazirmatn);
   --font-mono: var(--font-geist-mono);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-vazirmatn), sans-serif;
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-vazirmatn), sans-serif;
+  }
+}
+
+@layer components {
+  .container {
+    @apply w-full max-w-360 mx-auto px-4 md:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg bg-navy px-5 py-2.5 text-[13px] font-bold text-white transition-colors duration-200 hover:bg-blue-950 active:bg-blue-950 disabled:pointer-events-none disabled:opacity-50 cursor-pointer truncate;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-lg bg-gold px-5 py-2.5 text-[13px] font-bold text-navy transition-colors duration-200 hover:bg-amber-400 active:bg-amber-400 disabled:pointer-events-none disabled:opacity-50 cursor-pointer truncate;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-[13px] font-bold text-navy transition-colors duration-200 hover:border-gold active:border-gold disabled:pointer-events-none disabled:opacity-50 cursor-pointer truncate;
+  }
+
+  .input {
+    @apply w-full bg-transparent text-[13px] font-medium text-slate-700 outline-none border border-slate-200 focus:border-navy transition-colors duration-200 rounded-[10px] p-3 placeholder:text-slate-400;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    @apply transition-all duration-200 ease-in-out;
+  }
+
+  .properties-slider-viewport {
+    overflow-x: clip;
+    overflow-y: visible;
+    padding-block: 0.75rem;
+  }
+
+  .properties-slider.keen-slider,
+  .properties-slider-slide {
+    overflow: visible !important;
+  }
+
+  .heart-pop {
+    animation: heart-pop 260ms ease-out;
+  }
+
+  .heart-unpop {
+    animation: heart-unpop 180ms ease-in;
+  }
+
+  .architecture-flow path {
+    fill: none;
+    stroke: #d7a640;
+    stroke-dasharray: 0.14 0.86;
+    stroke-dashoffset: 1;
+    stroke-linecap: round;
+    stroke-width: 2;
+    filter: drop-shadow(0 0 4px #d7a640);
+    animation: architecture-flow 4.8s linear infinite;
+  }
+
+  .architecture-flow path:nth-child(2) {
+    animation-delay: -1.6s;
+  }
+
+  .architecture-flow path:nth-child(3) {
+    animation-delay: -3.2s;
+  }
+}
+
+@keyframes heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes heart-unpop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.72);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes architecture-flow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart-pop,
+  .heart-unpop {
+    animation: none;
+  }
+
+  .architecture-flow path {
+    animation: none;
+    opacity: 0;
+  }
 }

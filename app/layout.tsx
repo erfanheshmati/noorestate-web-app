@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
+import Header from '@/components/shared/header';
+import Footer from '@/components/shared/footer';
 
 const vazirmatn = localFont({
   src: './fonts/Vazirmatn[wght].woff2',
@@ -21,7 +23,11 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       dir='rtl'
       className={`${vazirmatn.variable} h-full antialiased`}
     >
-      <body className='min-h-full flex flex-col'>{children}</body>
+      <body className='min-h-full flex flex-col' suppressHydrationWarning>
+        <Header />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }
