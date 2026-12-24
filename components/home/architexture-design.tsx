@@ -12,7 +12,7 @@ export default function ArchitectureDesign({
       xmlns='http://www.w3.org/2000/svg'
       className={className}
     >
-      <g clip-path='url(#clip0_70_843)'>
+      <g clipPath='url(#clip0_70_843)'>
         <g opacity='0.43'>
           <path
             opacity='0.48'
@@ -47,7 +47,7 @@ export default function ArchitectureDesign({
             strokeWidth='1.15'
             stroke='#526785'
           />
-          <path d='M174 43V34H204' stroke-width='1.35' stroke='#B38D50' />
+          <path d='M174 43V34H204' strokeWidth='1.35' stroke='#B38D50' />
           <path
             d='M255 84V23M255 23V18H333V40M255 23H328V40M333 40H367V84M333 40H328M328 40H313'
             strokeWidth='1.65'
@@ -78,7 +78,7 @@ export default function ArchitectureDesign({
             strokeWidth='1.1'
             stroke='#526785'
           />
-          <path d='M371 47V38H396' stroke-width='1.15' stroke='#B38D50' />
+          <path d='M371 47V38H396' strokeWidth='1.15' stroke='#B38D50' />
           <path
             opacity='0.78'
             d='M445 55H497V65H545V84M445 60H492V70H545'
@@ -90,7 +90,7 @@ export default function ArchitectureDesign({
             d='M457 84V69H484V84M545 71H591'
             stroke='#526785'
           />
-          <path d='M22 84H578' stroke-width='1.25' stroke='#526785' />
+          <path d='M22 84H578' strokeWidth='1.25' stroke='#526785' />
           <path
             opacity='0.47'
             d='M578 84H645M207 89H354'
