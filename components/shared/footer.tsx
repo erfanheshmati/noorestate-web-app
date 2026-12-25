@@ -7,9 +7,9 @@ export default function Footer() {
 
   return (
     <footer className='bg-navy py-8 md:py-12'>
-      <div className='container flex flex-col sm:flex-row items-start md:items-center justify-between gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]'>
+      <div className='site-container flex flex-col sm:flex-row items-start md:items-center justify-between gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]'>
         <Link
-          className='flex items-center gap-2'
+          className='flex items-center gap-2 max-w-max'
           href={brand.href}
           aria-label={brand.name}
         >

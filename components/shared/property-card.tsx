@@ -5,9 +5,16 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { HeartIcon } from '../icons/heart-icon';
 import { LocationIcon } from '../icons/location-icon';
-import { homePageData, type Property } from '../../lib/data';
+import { homePageData } from '../../lib/data';
+import type { Property } from '@/types';
 
-export default function PropertyCard({ property }: { property: Property }) {
+export default function PropertyCard({
+  property,
+  imageLoading,
+}: {
+  property: Property;
+  imageLoading?: 'eager' | 'lazy';
+}) {
   const [isLiked, setIsLiked] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
 
@@ -24,6 +31,8 @@ export default function PropertyCard({ property }: { property: Property }) {
             alt={property.title}
             fill
             unoptimized
+            loading={imageLoading}
+            fetchPriority={imageLoading === 'eager' ? 'high' : undefined}
             sizes='(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw'
             className='object-cover'
           />

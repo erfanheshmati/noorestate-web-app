@@ -8,7 +8,7 @@ export default function NeighborhoodsSection() {
 
   return (
     <section className='bg-background py-8 md:py-12'>
-      <div className='container space-y-4'>
+      <div className='site-container space-y-4'>
         <SectionHeading {...neighborhoodsSection} />
         <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
           {neighborhoods.map(({ title, listings, href }) => (

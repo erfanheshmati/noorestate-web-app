@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { homePageData } from '@/lib/data';
+import Breadcrumb from '@/components/shared/breadcrumb';
+import { homePageData, searchProperties } from '@/lib/data';
 
 export const instant = false;
 
@@ -8,14 +9,25 @@ export default async function PropertyPage({
   params,
 }: PageProps<'/properties/[id]'>) {
   const { id } = await params;
-  const property = homePageData.properties.find((item) => item.id === id);
+  const property =
+    homePageData.properties.find((item) => item.id === id) ??
+    searchProperties.find((item) => item.id === id);
 
   if (!property) {
     notFound();
   }
 
   return (
-    <main className='container mx-auto px-4 py-10'>
+    <main className='site-container py-10'>
+      <div className='mb-5'>
+        <Breadcrumb
+          items={[
+            { label: 'خانه', href: '/' },
+            { label: 'جستجوی ملک', href: '/properties' },
+            { label: property.title },
+          ]}
+        />
+      </div>
       <article className='mx-auto max-w-3xl overflow-hidden rounded-xl border border-slate-200 bg-background'>
         <div className='relative h-96'>
           <Image

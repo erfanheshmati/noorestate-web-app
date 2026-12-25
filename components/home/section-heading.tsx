@@ -9,7 +9,7 @@ export default function SectionHeading({
   actionHref,
 }: SectionHeadingProps) {
   return (
-    <div className='flex items-center justify-between gap-4'>
+    <div className='flex items-center justify-between'>
       <div className='flex flex-col gap-1'>
         <p className='text-[12px] font-bold text-slate-500'>{kicker}</p>
         <h2 className='text-[25px] md:text-[33px] font-extrabold text-navy'>

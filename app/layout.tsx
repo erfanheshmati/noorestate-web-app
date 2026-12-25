@@ -21,6 +21,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html
       lang='fa'
       dir='rtl'
+      data-scroll-behavior='smooth'
       className={`${vazirmatn.variable} h-full antialiased`}
     >
       <body className='min-h-full flex flex-col' suppressHydrationWarning>

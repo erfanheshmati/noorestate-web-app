@@ -35,8 +35,8 @@ export default function Header() {
   }, [isMobileMenuOpen]);
 
   return (
-    <header className='h-17 md:h-19 bg-background shadow-lg sticky top-0 z-50'>
-      <div className='container flex h-full items-center justify-between'>
+    <header className='h-17 md:h-19 bg-background shadow-md sticky top-0 z-50'>
+      <div className='site-container flex h-full items-center justify-between'>
         <Brand />
         <nav
           className='flex h-full items-center gap-8 text-[14px] max-md:hidden'

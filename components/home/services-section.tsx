@@ -15,7 +15,7 @@ export default function ServicesSection() {
 
   return (
     <section className='bg-sand py-8 md:py-12'>
-      <div className='container space-y-4'>
+      <div className='site-container space-y-4'>
         <SectionHeading {...servicesSection} />
         <div className='grid grid-cols-1 md:grid-cols-3 gap-4 mb-12'>
           {services.map(({ icon, title, text }) => {

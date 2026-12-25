@@ -1,3 +1,5 @@
+import type { SearchProperty } from '@/types';
+
 export const homePageData = {
   brand: {
     name: 'املاک نور',
@@ -15,10 +17,6 @@ export const homePageData = {
     contactLabel: 'تماس با مشاور',
     contactHref: 'tel:+989188370774',
   },
-  searchTypes: [
-    { id: 'buy', label: 'خرید' },
-    { id: 'rent', label: 'رهن و اجاره' },
-  ],
   hero: {
     eyebrow: 'خرید، رهن و اجاره ملک',
     title: 'خانه‌ای که به شما می‌آید',
@@ -38,7 +36,7 @@ export const homePageData = {
     kicker: 'پیشنهادهای نور',
     title: 'املاک منتخب',
     description: 'از واحد آپارتمانی لوکس تا ویلایی اکازیون',
-    action: 'مشاهده همه املاک',
+    action: 'مشاهده همه',
     actionHref: '/properties',
   },
   favoriteLabel: 'افزودن به علاقه‌مندی‌ها',
@@ -111,9 +109,9 @@ export const homePageData = {
     description: 'برای شروع، محله مورد نظر را انتخاب کنید.',
   },
   neighborhoods: [
-    { title: 'شهرک شهرداری', listings: '۱۸ آگهی', href: '/' },
-    { title: 'سازمانی', listings: '۲۴ آگهی', href: '/' },
-    { title: 'ارشاد', listings: '۳۲ آگهی', href: '/' },
+    { title: 'شهرک شهرداری', listings: '۱۸ مورد', href: '/' },
+    { title: 'سازمانی', listings: '۲۴ مورد', href: '/' },
+    { title: 'ارشاد', listings: '۳۲ مورد', href: '/' },
   ],
   servicesSection: {
     kicker: 'همراه شما در معامله',
@@ -128,7 +126,7 @@ export const homePageData = {
     },
     {
       icon: 'trust',
-      title: 'آگهی‌های بررسی‌شده',
+      title: 'مورد‌های بررسی‌شده',
       text: 'پیش از بازدید، مشخصات و شرایط ملک را ببینید.',
     },
     {
@@ -154,4 +152,187 @@ export const homePageData = {
   },
 } as const;
 
-export type Property = (typeof homePageData.properties)[number];
+export const searchProperties: readonly SearchProperty[] = [
+  {
+    id: '63456456-lavasan-villa',
+    title: 'ویلای مدرن لواسان',
+    city: 'تهران',
+    neighborhood: 'لواسان',
+    price: '۳۲٬۰۰۰٬۰۰۰٬۰۰۰',
+    image:
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85',
+    area: '۲۸۰',
+    bedrooms: '۴',
+    type: 'فروش',
+    kind: 'ویلا',
+    amenities: ['پارکینگ', 'آسانسور'],
+  },
+  {
+    id: '634654-zafaranieh-apartment',
+    title: 'آپارتمان نورگیر زعفرانیه',
+    city: 'تهران',
+    neighborhood: 'زعفرانیه',
+    price: '۲۱٬۸۰۰٬۰۰۰٬۰۰۰',
+    image:
+      'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85',
+    area: '۱۴۸',
+    bedrooms: '۳',
+    type: 'فروش',
+    kind: 'آپارتمان',
+    amenities: ['پارکینگ', 'آسانسور'],
+  },
+  {
+    id: '345646-farmaniyeh-penthouse',
+    title: 'پنت‌هاوس مدرن فرمانیه',
+    city: 'تهران',
+    neighborhood: 'فرمانیه',
+    price: '۲۹٬۶۰۰٬۰۰۰٬۰۰۰',
+    image:
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85',
+    area: '۱۸۵',
+    bedrooms: '۳',
+    type: 'فروش',
+    kind: 'پنت‌هاوس',
+    amenities: ['پارکینگ', 'آسانسور'],
+  },
+  {
+    id: '456457-qeytariyeh-apartment',
+    title: 'آپارتمان روشن قیطریه',
+    city: 'تهران',
+    neighborhood: 'قیطریه',
+    price: '۱۶٬۴۰۰٬۰۰۰٬۰۰۰',
+    image:
+      'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=85',
+    area: '۱۱۲',
+    bedrooms: '۲',
+    type: 'فروش',
+    kind: 'آپارتمان',
+    amenities: ['پارکینگ', 'آسانسور'],
+  },
+  {
+    id: '65436737-qeytariyeh-apartment',
+    title: 'آپارتمان روشن قیطریه',
+    city: 'تهران',
+    neighborhood: 'قیطریه',
+    price: '۱۶٬۴۰۰٬۰۰۰٬۰۰۰',
+    image:
+      'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=85',
+    area: '۱۱۲',
+    bedrooms: '۲',
+    type: 'فروش',
+    kind: 'آپارتمان',
+    amenities: ['پارکینگ', 'آسانسور'],
+  },
+  {
+    id: '647567-qeytariyeh-apartment',
+    title: 'آپارتمان روشن قیطریه',
+    city: 'تهران',
+    neighborhood: 'قیطریه',
+    price: '۱۶٬۴۰۰٬۰۰۰٬۰۰۰',
+    image:
+      'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=85',
+    area: '۱۱۲',
+    bedrooms: '۲',
+    type: 'فروش',
+    kind: 'آپارتمان',
+    amenities: ['پارکینگ', 'آسانسور'],
+  },
+  {
+    id: '78567456-qeytariyeh-apartment',
+    title: 'آپارتمان روشن قیطریه',
+    city: 'تهران',
+    neighborhood: 'قیطریه',
+    price: '۱۶٬۴۰۰٬۰۰۰٬۰۰۰',
+    image:
+      'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=85',
+    area: '۱۱۲',
+    bedrooms: '۲',
+    type: 'فروش',
+    kind: 'آپارتمان',
+    amenities: ['پارکینگ', 'آسانسور'],
+  },
+  {
+    id: '53545-qeytariyeh-apartment',
+    title: 'آپارتمان روشن قیطریه',
+    city: 'تهران',
+    neighborhood: 'قیطریه',
+    price: '۱۶٬۴۰۰٬۰۰۰٬۰۰۰',
+    image:
+      'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=85',
+    area: '۱۱۲',
+    bedrooms: '۲',
+    type: 'فروش',
+    kind: 'آپارتمان',
+    amenities: ['پارکینگ', 'آسانسور'],
+  },
+  {
+    id: '6784757-qeytariyeh-apartment',
+    title: 'آپارتمان روشن قیطریه',
+    city: 'تهران',
+    neighborhood: 'قیطریه',
+    price: '۱۶٬۴۰۰٬۰۰۰٬۰۰۰',
+    image:
+      'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=85',
+    area: '۱۱۲',
+    bedrooms: '۲',
+    type: 'فروش',
+    kind: 'آپارتمان',
+    amenities: ['پارکینگ', 'آسانسور'],
+  },
+  {
+    id: '3456778-qeytariyeh-apartment',
+    title: 'آپارتمان روشن قیطریه',
+    city: 'تهران',
+    neighborhood: 'قیطریه',
+    price: '۱۶٬۴۰۰٬۰۰۰٬۰۰۰',
+    image:
+      'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=85',
+    area: '۱۱۲',
+    bedrooms: '۲',
+    type: 'فروش',
+    kind: 'آپارتمان',
+    amenities: ['پارکینگ', 'آسانسور'],
+  },
+  {
+    id: '4586878-qeytariyeh-apartment',
+    title: 'آپارتمان روشن قیطریه',
+    city: 'تهران',
+    neighborhood: 'قیطریه',
+    price: '۱۶٬۴۰۰٬۰۰۰٬۰۰۰',
+    image:
+      'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=85',
+    area: '۱۱۲',
+    bedrooms: '۲',
+    type: 'فروش',
+    kind: 'آپارتمان',
+    amenities: ['پارکینگ', 'آسانسور'],
+  },
+  {
+    id: '985757-qeytariyeh-apartment',
+    title: 'آپارتمان روشن قیطریه',
+    city: 'تهران',
+    neighborhood: 'قیطریه',
+    price: '۱۶٬۴۰۰٬۰۰۰٬۰۰۰',
+    image:
+      'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=85',
+    area: '۱۱۲',
+    bedrooms: '۲',
+    type: 'فروش',
+    kind: 'آپارتمان',
+    amenities: ['پارکینگ', 'آسانسور'],
+  },
+  {
+    id: '5346565-qeytariyeh-apartment',
+    title: 'آپارتمان روشن قیطریه',
+    city: 'تهران',
+    neighborhood: 'قیطریه',
+    price: '۱۶٬۴۰۰٬۰۰۰٬۰۰۰',
+    image:
+      'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=85',
+    area: '۱۱۲',
+    bedrooms: '۲',
+    type: 'فروش',
+    kind: 'آپارتمان',
+    amenities: ['پارکینگ', 'آسانسور'],
+  },
+];

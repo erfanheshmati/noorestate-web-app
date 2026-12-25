@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { homePageData } from '../../lib/data';
 
 const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
-const animationDuration = 2000;
+const animationDuration = 1500;
 
 function parseStatisticValue(value: string) {
   return Number(
@@ -49,7 +49,7 @@ function StatisticValue({ value }: { value: string }) {
 export default function StatisticsBar() {
   return (
     <section className='bg-background'>
-      <div className='container grid h-19 md:h-24 grid-cols-3 items-center'>
+      <div className='site-container grid h-19 md:h-24 grid-cols-3 items-center'>
         {homePageData.statistics.map(({ value, label }) => (
           <div className='flex flex-col items-center gap-1' key={label}>
             <strong className='text-[21px] md:text-[27px] font-extrabold text-navy'>

@@ -3,7 +3,7 @@
 import { useKeenSlider } from 'keen-slider/react';
 import 'keen-slider/keen-slider.min.css';
 import { useState } from 'react';
-import type { Property } from '../../lib/data';
+import type { Property } from '@/types';
 import PropertyCard from '../shared/property-card';
 
 export default function PropertiesSlider({

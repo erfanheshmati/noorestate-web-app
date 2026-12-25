@@ -10,7 +10,7 @@ export default function HeroSection() {
       <div className='absolute inset-0 bg-linear-to-l from-[#041430]/80 via-[#051733]/70 to-[#051733]/20' />
 
       {/* Content */}
-      <div className='container relative z-10 min-h-100 sm:min-h-120 md:min-h-140 flex items-center'>
+      <div className='site-container relative z-10 min-h-110 sm:min-h-120 md:min-h-140 flex items-center'>
         <div className='w-full flex flex-col gap-3'>
           <p className='flex items-center gap-2 text-[13px] font-medium text-gold'>
             <span className='size-1.5 rounded-full bg-gold' />

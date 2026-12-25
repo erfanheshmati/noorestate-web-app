@@ -7,7 +7,7 @@ export default function PropertiesSection() {
 
   return (
     <section className='bg-sand py-8 md:py-12'>
-      <div className='container flex flex-col gap-4'>
+      <div className='site-container flex flex-col gap-4'>
         <SectionHeading {...propertiesSection} />
         <PropertiesSlider properties={properties} />
       </div>
