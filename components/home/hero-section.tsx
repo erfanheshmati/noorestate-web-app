@@ -19,7 +19,7 @@ export default function HeroSection() {
           <h1 className='text-[35px] sm:text-[45px] md:text-[59px] font-black'>
             {hero.title}
           </h1>
-          <p className='text-[15px] leading-7 text-white/85 max-[700px]:text-sm'>
+          <p className='text-[15px] leading-7 text-background/85 max-[700px]:text-sm'>
             {hero.description}
           </p>
           <SearchForm />

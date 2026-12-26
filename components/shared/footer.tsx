@@ -24,7 +24,10 @@ export default function Footer() {
 
         <nav className='hidden lg:flex lg:justify-self-center'>
           {footer.links.map(({ label, href }, index) => (
-            <div key={label} className='text-[13px] font-medium text-white/80'>
+            <div
+              key={label}
+              className='text-[13px] font-medium text-background/80'
+            >
               <Link className='hover:text-gold transition-smooth' href={href}>
                 {label}
               </Link>
