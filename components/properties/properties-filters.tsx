@@ -98,6 +98,7 @@ export default function PropertiesFilters({
 
       <div className='h-px w-full bg-slate-200' />
 
+      <p className='text-[13px] font-bold text-navy'>محدوده قیمت</p>
       <NumberField
         id={`${idPrefix}minimum-price`}
         label='حداقل بودجه'
@@ -159,6 +160,7 @@ export default function PropertiesFilters({
 
       <div className='h-px w-full bg-slate-200' />
 
+      <p className='text-[13px] font-bold text-navy'>محدوده متراژ</p>
       <NumberField
         id={`${idPrefix}minimum-area`}
         label='حداقل متراژ'
@@ -220,18 +222,25 @@ export default function PropertiesFilters({
 
       <div className='h-px w-full bg-slate-200' />
 
-      <p className='text-[13px] font-bold text-navy'>امکانات ضروری</p>
+      <p className='text-[13px] font-bold text-navy'>امکانات رفاهی</p>
       <div className='flex flex-wrap gap-1.5'>
-        {['پارکینگ', 'آسانسور'].map((amenity) => {
+        {[
+          'پارکینگ',
+          'آسانسور',
+          'انباری',
+          'بالکن',
+          'پکیج و رادیاتور',
+          'اسپلیت',
+        ].map((amenity) => {
           const selected = filters.amenities.includes(amenity);
 
           return (
             <button
               aria-pressed={selected}
-              className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition-smooth ${
+              className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition-smooth cursor-pointer ${
                 selected
-                  ? 'bg-navy text-white'
-                  : 'bg-sand text-navy hover:bg-gold/30'
+                  ? 'bg-navy text-background'
+                  : 'bg-sand text-navy hover:bg-gold/20'
               }`}
               key={amenity}
               onClick={() => onToggleAmenity(amenity)}
@@ -252,11 +261,7 @@ export default function PropertiesFilters({
           >
             مشاهده {resultCount.toLocaleString('fa-IR')} مورد
           </button>
-          <button
-            className='btn-accent w-full'
-            onClick={onClear}
-            type='button'
-          >
+          <button className='btn-accent w-full' onClick={onClear} type='button'>
             حذف فیلترها
           </button>
         </div>

@@ -305,7 +305,7 @@ export const searchProperties: readonly SearchProperty[] = [
     bedrooms: '۲',
     type: 'فروش',
     kind: 'آپارتمان',
-    amenities: ['پارکینگ', 'آسانسور'],
+    amenities: ['پارکینگ', 'پکیج و رادیاتور'],
   },
   {
     id: '985757-qeytariyeh-apartment',
@@ -319,7 +319,7 @@ export const searchProperties: readonly SearchProperty[] = [
     bedrooms: '۲',
     type: 'فروش',
     kind: 'آپارتمان',
-    amenities: ['پارکینگ', 'آسانسور'],
+    amenities: ['انباری', 'بالکن'],
   },
   {
     id: '5346565-qeytariyeh-apartment',
