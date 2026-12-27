@@ -1,6 +1,12 @@
 import type { SearchProperty } from '@/types';
 import { propertyAmenities } from '@/lib/constants';
 
+export const statisticsData = [
+  { value: '۱۲۸', label: 'ملک فعال' },
+  { value: '۲۰', label: 'محله تحت پوشش' },
+  { value: '۵', label: 'مشاور متخصص' },
+] as const;
+
 export const propertiesData: readonly SearchProperty[] = [
   {
     id: '1',

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import ArchitectureDesign from './architexture-design';
+import ArchitectureDesign from '../home/architexture-design';
 
 export default function ConsultationBanner({
   contact,
@@ -22,7 +22,7 @@ export default function ConsultationBanner({
         </p>
       </div>
 
-      <ArchitectureDesign className='absolute translate-x-1/8 sm:translate-x-1/30 md:-translate-x-3/8 lg:-translate-x-5/12 xl:-translate-x-4/6 2xl:-translate-x-4/6' />
+      <ArchitectureDesign className='absolute translate-x-1/8 sm:translate-x-1/30 md:-translate-x-2/8 lg:-translate-x-5/12 xl:-translate-x-4/6 2xl:-translate-x-4/6' />
 
       <Link className='btn-secondary z-10' href={contact.href}>
         {contact.label}

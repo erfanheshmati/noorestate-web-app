@@ -1,5 +1,5 @@
 import HeroSection from '@/components/home/hero-section';
-import StatisticsBar from '@/components/home/statistics-bar';
+import StatisticsBar from '@/components/shared/statistics-bar';
 import PropertiesSection from '@/components/home/properties-section';
 import NeighborhoodsSection from '@/components/home/neighborhoods-section';
 import ServicesSection from '@/components/home/services-section';

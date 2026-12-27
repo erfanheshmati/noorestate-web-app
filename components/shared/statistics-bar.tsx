@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { homePageData } from '../../lib/constants';
+import { statisticsData } from '@/lib/data';
 
 const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
 const animationDuration = 1500;
@@ -50,7 +50,7 @@ export default function StatisticsBar() {
   return (
     <section className='bg-background'>
       <div className='site-container grid h-19 md:h-24 grid-cols-3 items-center'>
-        {homePageData.statistics.map(({ value, label }) => (
+        {statisticsData.map(({ value, label }) => (
           <div className='flex flex-col items-center gap-1' key={label}>
             <strong className='text-[21px] md:text-[27px] font-extrabold text-navy'>
               <StatisticValue key={value} value={value} />

@@ -3,7 +3,7 @@ import { ConsultIcon } from '../icons/consult-icon';
 import SectionHeading from './section-heading';
 import { homePageData } from '../../lib/constants';
 import { VisitIcon } from '../icons/visit-icon';
-import ConsultationBanner from './consultation-banner';
+import ConsultationBanner from '@/components/shared/consultation-banner';
 
 export default function ServicesSection() {
   const { services, servicesSection, contact } = homePageData;
