@@ -101,7 +101,7 @@ export default function PropertiesFilters({
 
       <div className='h-px w-full bg-slate-200' />
 
-      <p className='text-[13px] font-bold text-navy'>محدوده قیمت</p>
+      <p className='text-[13px] font-bold text-navy'>محدوده بودجه</p>
       <NumberField
         id={`${idPrefix}minimum-price`}
         label='حداقل قیمت'

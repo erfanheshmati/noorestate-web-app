@@ -81,7 +81,7 @@ export const homePageData = {
     title: 'برای انتخاب ملک نیاز به راهنمایی دارید؟',
     description: 'مشاوران نور در تمام مراحل خرید و اجاره همراه شما هستند.',
     label: 'تماس با مشاور',
-    href: 'tel:+982188800000',
+    href: 'tel:+989188370774',
   },
   footer: {
     links: [
@@ -90,7 +90,7 @@ export const homePageData = {
     ],
     address: 'سنقر، شهرک شهرداری، خ ۱۰۴، جنب اداره ارشاد',
     phone: '۰۹۱۸ ۸۳۷ ۰۷۷۴',
-    workingDays: 'شنبه تا پنجشنبه',
+    manager: 'به مدیریت حشمتی',
   },
 } as const;
 

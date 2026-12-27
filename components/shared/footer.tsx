@@ -48,7 +48,7 @@ export default function Footer() {
           <p className='flex items-center gap-2 text-[12px] font-medium'>
             <span dir='ltr'>{footer.phone}</span>
             <span className='text-slate-500'>|</span>
-            <span>{footer.workingDays}</span>
+            <span>{footer.manager}</span>
           </p>
         </div>
       </div>
