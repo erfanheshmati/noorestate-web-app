@@ -22,7 +22,7 @@ export default function ConsultationBanner({
         </p>
       </div>
 
-      <ArchitectureDesign className='absolute translate-x-1/5 sm:translate-x-1/8 md:-translate-x-1/8 lg:-translate-x-2/6 xl:-translate-x-3/6 2xl:-translate-x-4/5' />
+      <ArchitectureDesign className='absolute translate-x-1/8 sm:translate-x-1/30 md:-translate-x-3/8 lg:-translate-x-5/12 xl:-translate-x-4/6 2xl:-translate-x-4/6' />
 
       <Link className='btn-secondary z-10' href={contact.href}>
         {contact.label}
