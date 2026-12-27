@@ -20,6 +20,11 @@ export function parseLocalizedNumber(value: string) {
   return normalized ? Number(normalized) : undefined;
 }
 
+export function formatLocalizedNumber(value: string) {
+  const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
+  return value.replace(/\d/g, (digit) => persianDigits[Number(digit)]);
+}
+
 export function getFiltersFromSearchParams(
   searchParams: URLSearchParams,
 ): PropertyFilters {

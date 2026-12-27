@@ -1,3 +1,5 @@
+import { formatLocalizedNumber } from '@/lib/utils';
+
 export default function NumberField({
   id,
   label,
@@ -17,7 +19,7 @@ export default function NumberField({
       <input
         id={id}
         inputMode='numeric'
-        value={value}
+        value={formatLocalizedNumber(value)}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
         autoComplete='off'

@@ -2,6 +2,7 @@
 
 import { FilterIcon } from '@/components/icons/filter-icon';
 import { propertySortOptions } from '@/lib/constants';
+import { parseLocalizedNumber } from '@/lib/utils';
 import type {
   PropertyFilters,
   PropertySortOrder,
@@ -32,6 +33,9 @@ export default function PropertiesResults({
   onOpenFilters: () => void;
   onLoadMore: () => void;
 }) {
+  const localizedResultCount =
+    parseLocalizedNumber(resultCount)?.toLocaleString('fa-IR') ?? resultCount;
+
   return (
     <section aria-labelledby='results-title' className='space-y-4'>
       <button
@@ -76,7 +80,7 @@ export default function PropertiesResults({
           })}
         </div>
         <span className='shrink-0 text-[12px] font-bold text-navy'>
-          {resultCount} مورد
+          {localizedResultCount} مورد
         </span>
       </div>
 
