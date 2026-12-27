@@ -29,7 +29,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className='relative h-80 sm:h-110 md:h-130 lg:h-100 xl:h-120 overflow-hidden rounded-[18px]'>
+          <div className='relative h-70 sm:h-110 md:h-130 lg:h-100 xl:h-120 overflow-hidden rounded-[18px]'>
             <Image
               alt={about.hero.imageAlt}
               className='object-cover'
