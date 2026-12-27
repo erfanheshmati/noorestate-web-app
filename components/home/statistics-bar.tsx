@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { homePageData } from '../../lib/data';
+import { homePageData } from '../../lib/constants';
 
 const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
 const animationDuration = 1500;

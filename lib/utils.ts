@@ -1,75 +1,13 @@
-import { searchProperties } from '@/lib/data';
-import type { PropertyFilters, SearchProperty } from '@/types';
-
-export const propertiesPerBatch = 10;
-export const maximumBudget = 50_000_000_000;
-export const maximumArea = 500;
-export const propertySortOrders = [
-  'recent',
-  'price-descending',
-  'price-ascending',
-] as const;
-export type PropertySortOrder = (typeof propertySortOrders)[number];
-
-export const initialPropertiesFilters: PropertyFilters = {
-  dealType: 'all',
-  kind: 'all',
-  neighborhood: 'all',
-  minimumPrice: '',
-  maximumPrice: '',
-  minimumArea: '',
-  maximumArea: '',
-  bedrooms: 'all',
-  amenities: [],
-};
-
-export const neighborhoods = [
-  { value: 'all', label: 'محله‌' },
-  { value: 'زعفرانیه', label: 'زعفرانیه' },
-  { value: 'لواسان', label: 'لواسان' },
-  { value: 'فرمانیه', label: 'فرمانیه' },
-  { value: 'قیطریه', label: 'قیطریه' },
-];
-
-export const propertyKinds = [
-  { value: 'all', label: 'نوع ملک' },
-  { value: 'آپارتمان', label: 'آپارتمان' },
-  { value: 'ویلا', label: 'ویلا' },
-  { value: 'پنت‌هاوس', label: 'پنت‌هاوس' },
-];
-
-export const dealTypes = [
-  { value: 'all', label: 'نوع معامله' },
-  { value: 'فروش', label: 'فروش' },
-  { value: 'رهن و اجاره', label: 'رهن و اجاره' },
-];
-
-
-export const bedroomOptions = [
-  { value: 'all', label: 'تعداد اتاق خواب' },
-  { value: '1', label: '۱ خواب' },
-  { value: '2', label: '۲ خواب' },
-  { value: '3', label: '۳ خواب' },
-  { value: '4', label: '۴ خواب' },
-];
-
-export type UpdatePropertyFilter = <K extends keyof PropertyFilters>(
-  key: K,
-  value: PropertyFilters[K],
-) => void;
-
-export type UpdateRangeFilter = (
-  minimumKey: 'minimumPrice' | 'minimumArea',
-  maximumKey: 'maximumPrice' | 'maximumArea',
-  rangeMaximum: number,
-  target: 'minimum' | 'maximum',
-  value: string,
-) => void;
-
-export type ResettablePropertyFilter =
-  | 'dealType'
-  | 'kind'
-  | 'neighborhood';
+import {
+  initialPropertiesFilters,
+  propertySortOrders,
+} from '@/lib/constants';
+import { propertiesData } from '@/lib/data';
+import type {
+  PropertyFilters,
+  PropertySortOrder,
+  SearchProperty,
+} from '@/types';
 
 export function parseLocalizedNumber(value: string) {
   const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
@@ -135,7 +73,6 @@ export function updateSortSearchParam(sortOrder: PropertySortOrder) {
 export function updateFilterSearchParams(filters: PropertyFilters) {
   const params = new URLSearchParams(window.location.search);
   const filterKeys = [
-    'city',
     'dealType',
     'kind',
     'neighborhood',
@@ -185,7 +122,7 @@ export function getMatchingProperties(
   const minimumArea = parseLocalizedNumber(filters.minimumArea);
   const maximumArea = parseLocalizedNumber(filters.maximumArea);
 
-  return searchProperties.filter((property) => {
+  return propertiesData.filter((property) => {
     const price = parseLocalizedNumber(property.price) ?? 0;
     const area = parseLocalizedNumber(property.area) ?? 0;
 

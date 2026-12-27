@@ -1,5 +1,5 @@
 import { HouseIcon } from '../icons/house-icon';
-import { homePageData } from '../../lib/data';
+import { homePageData } from '../../lib/constants';
 import Link from 'next/link';
 
 export default function Footer() {

@@ -1,7 +1,7 @@
 import { TrustIcon } from '../icons/trust-icon';
 import { ConsultIcon } from '../icons/consult-icon';
 import SectionHeading from './section-heading';
-import { homePageData } from '../../lib/data';
+import { homePageData } from '../../lib/constants';
 import { VisitIcon } from '../icons/visit-icon';
 import ConsultationBanner from './consultation-banner';
 

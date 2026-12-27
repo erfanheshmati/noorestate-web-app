@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import Brand from './brand';
 import CloseIcon from '../icons/close-icon';
 import MenuIcon from '../icons/menu-icon';
-import { homePageData } from '../../lib/data';
+import { homePageData } from '../../lib/constants';
 
 export default function Header() {
   const pathname = usePathname();

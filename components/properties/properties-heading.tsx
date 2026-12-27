@@ -1,7 +1,11 @@
-export default function PropertiesHeading() {
-  return (
-    <h1 className='text-[24px] font-extrabold text-navy md:text-[26px] xl:text-[33px]'>
-      ملک‌های موجود در سنقر
-    </h1>
-  );
+type PropertiesHeadingProps = {
+  title: string;
+  className?: string;
+};
+
+export default function PropertiesHeading({
+  title,
+  className = 'text-[24px] sm:text-[26px] md:text-[28px] lg:text-[30px] xl:text-[32px] 2xl:text-[34px] font-extrabold text-navy',
+}: PropertiesHeadingProps) {
+  return <h1 className={className}>{title}</h1>;
 }

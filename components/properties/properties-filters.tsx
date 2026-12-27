@@ -6,11 +6,14 @@ import {
   maximumArea,
   maximumBudget,
   neighborhoods,
+  propertyAmenities,
   propertyKinds,
-  type UpdatePropertyFilter,
-  type UpdateRangeFilter,
-} from '@/lib/properties-search';
-import type { PropertyFilters } from '@/types';
+} from '@/lib/constants';
+import type {
+  PropertyFilters,
+  UpdatePropertyFilter,
+  UpdateRangeFilter,
+} from '@/types';
 import NumberField from '@/components/shared/number-field';
 import RangeSlider from '@/components/shared/range-slider';
 import SelectField from '@/components/shared/select-field';
@@ -101,7 +104,7 @@ export default function PropertiesFilters({
       <p className='text-[13px] font-bold text-navy'>محدوده قیمت</p>
       <NumberField
         id={`${idPrefix}minimum-price`}
-        label='حداقل بودجه'
+        label='حداقل قیمت'
         onChange={(value) =>
           onUpdateRange(
             'minimumPrice',
@@ -111,12 +114,12 @@ export default function PropertiesFilters({
             value,
           )
         }
-        placeholder='حداقل بودجه از ... تومان'
+        placeholder='حداقل قیمت از ... تومان'
         value={filters.minimumPrice}
       />
       <NumberField
         id={`${idPrefix}maximum-price`}
-        label='حداکثر بودجه'
+        label='حداکثر قیمت'
         onChange={(value) =>
           onUpdateRange(
             'minimumPrice',
@@ -126,12 +129,12 @@ export default function PropertiesFilters({
             value,
           )
         }
-        placeholder='حداکثر بودجه تا ... تومان'
+        placeholder='حداکثر قیمت تا ... تومان'
         value={filters.maximumPrice}
       />
       <RangeSlider
         idPrefix={`${idPrefix}budget`}
-        label='محدوده بودجه'
+        label='محدوده قیمت'
         maximum={maximumBudget}
         maximumValue={filters.maximumPrice}
         minimum={0}
@@ -160,7 +163,7 @@ export default function PropertiesFilters({
 
       <div className='h-px w-full bg-slate-200' />
 
-      <p className='text-[13px] font-bold text-navy'>محدوده متراژ</p>
+      <p className='text-[13px] font-bold text-navy'>مساحت بنا</p>
       <NumberField
         id={`${idPrefix}minimum-area`}
         label='حداقل متراژ'
@@ -224,14 +227,7 @@ export default function PropertiesFilters({
 
       <p className='text-[13px] font-bold text-navy'>امکانات رفاهی</p>
       <div className='flex flex-wrap gap-1.5'>
-        {[
-          'پارکینگ',
-          'آسانسور',
-          'انباری',
-          'بالکن',
-          'پکیج و رادیاتور',
-          'اسپلیت',
-        ].map((amenity) => {
+        {propertyAmenities.map((amenity) => {
           const selected = filters.amenities.includes(amenity);
 
           return (

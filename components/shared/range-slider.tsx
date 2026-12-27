@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { parseLocalizedNumber } from '@/lib/properties-search';
+import { parseLocalizedNumber } from '@/lib/utils';
 
 export default function RangeSlider({
   idPrefix,

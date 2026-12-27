@@ -1,5 +1,5 @@
 import PropertyCard from '@/components/shared/property-card';
-import { propertiesPerBatch } from '@/lib/properties-search';
+import { propertiesPerBatch } from '@/lib/constants';
 import type { SearchProperty } from '@/types';
 
 function PropertyCardSkeleton() {

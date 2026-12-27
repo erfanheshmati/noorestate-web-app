@@ -7,8 +7,8 @@ import {
   initialPropertiesFilters,
   neighborhoods,
   propertyKinds,
-  type UpdatePropertyFilter,
-} from '@/lib/properties-search';
+} from '@/lib/constants';
+import type { UpdatePropertyFilter } from '@/types';
 import SelectField from '@/components/shared/select-field';
 
 export default function SearchForm() {

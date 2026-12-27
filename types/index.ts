@@ -20,7 +20,16 @@ export type SectionHeadingProps = {
 
 export type SearchProperty = Property & {
   kind: string;
+  deedType: PropertyDeedType;
   amenities: readonly string[];
+  featured?: boolean;
+  gallery?: readonly { src: string; alt: string }[];
+  yearBuilt?: string;
+  bathrooms?: string;
+  description: string;
+  floor?: string;
+  unit?: string;
+  address?: string;
 };
 
 export type PropertyFilters = {
@@ -34,3 +43,33 @@ export type PropertyFilters = {
   bedrooms: string;
   amenities: string[];
 };
+
+export type PropertySortOrder =
+  | 'recent'
+  | 'price-descending'
+  | 'price-ascending';
+
+export type PropertyDeedType =
+  | 'تک‌برگ'
+  | 'دفترچه‌ای'
+  | 'قولنامه‌ای'
+  | 'مبایعه‌نامه‌ای'
+  | 'شورایی'
+  | 'اوقافی'
+  | 'تعاونی/واگذاری'
+  | 'نامشخص';
+
+export type UpdatePropertyFilter = <K extends keyof PropertyFilters>(
+  key: K,
+  value: PropertyFilters[K],
+) => void;
+
+export type UpdateRangeFilter = (
+  minimumKey: 'minimumPrice' | 'minimumArea',
+  maximumKey: 'maximumPrice' | 'maximumArea',
+  rangeMaximum: number,
+  target: 'minimum' | 'maximum',
+  value: string,
+) => void;
+
+export type ResettablePropertyFilter = 'dealType' | 'kind' | 'neighborhood';

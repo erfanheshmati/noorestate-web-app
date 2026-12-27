@@ -4,12 +4,16 @@ import { useKeenSlider } from 'keen-slider/react';
 import 'keen-slider/keen-slider.min.css';
 import { useState } from 'react';
 import type { Property } from '@/types';
-import PropertyCard from '../shared/property-card';
+import PropertyCard from './property-card';
 
 export default function PropertiesSlider({
   properties,
+  label = 'املاک منتخب',
+  id = 'properties-slider',
 }: {
   properties: readonly Property[];
+  label?: string;
+  id?: string;
 }) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [maxSlide, setMaxSlide] = useState(0);
@@ -18,7 +22,7 @@ export default function PropertiesSlider({
     slides: { perView: 1.2, spacing: 16 },
     breakpoints: {
       '(min-width: 500px)': {
-        slides: { perView: 1.8, spacing: 16 },
+        slides: { perView: 1.4, spacing: 16 },
       },
       '(min-width: 640px)': {
         slides: { perView: 2.2, spacing: 16 },
@@ -50,10 +54,10 @@ export default function PropertiesSlider({
       {/* Slider View */}
       <div className='properties-slider-viewport overflow-hidden px-2'>
         <div
-          aria-label='املاک منتخب'
+          aria-label={label}
           aria-roledescription='carousel'
           className='keen-slider properties-slider'
-          id='properties-slider'
+          id={id}
           ref={sliderRef}
           role='region'
         >
@@ -73,7 +77,7 @@ export default function PropertiesSlider({
         <div className='mt-5 flex justify-center gap-2'>
           {Array.from({ length: maxSlide + 1 }, (_, index) => (
             <button
-              aria-controls='properties-slider'
+              aria-controls={id}
               aria-current={currentSlide === index ? 'true' : undefined}
               aria-label={`رفتن به اسلاید ${index + 1}`}
               className={`size-2 rounded-full transition-smooth cursor-pointer ${

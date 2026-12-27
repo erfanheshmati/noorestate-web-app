@@ -5,15 +5,17 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { HeartIcon } from '../icons/heart-icon';
 import { LocationIcon } from '../icons/location-icon';
-import { homePageData } from '../../lib/data';
+import { homePageData } from '../../lib/constants';
 import type { Property } from '@/types';
 
 export default function PropertyCard({
   property,
   imageLoading,
+  imageOverride,
 }: {
   property: Property;
   imageLoading?: 'eager' | 'lazy';
+  imageOverride?: string;
 }) {
   const [isLiked, setIsLiked] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
@@ -27,7 +29,7 @@ export default function PropertyCard({
       >
         <div className='relative h-60'>
           <Image
-            src={property.image}
+            src={imageOverride ?? property.image}
             alt={property.title}
             fill
             unoptimized

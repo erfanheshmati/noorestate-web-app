@@ -1,6 +1,6 @@
 import { LocationIcon } from '../icons/location-icon';
 import SectionHeading from './section-heading';
-import { homePageData } from '../../lib/data';
+import { homePageData } from '../../lib/constants';
 import Link from 'next/link';
 
 export default function NeighborhoodsSection() {

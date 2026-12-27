@@ -1,5 +1,5 @@
 import SearchForm from './search-form';
-import { homePageData } from '../../lib/data';
+import { homePageData } from '../../lib/constants';
 
 export default function HeroSection() {
   const { hero } = homePageData;

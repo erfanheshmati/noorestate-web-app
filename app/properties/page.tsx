@@ -7,22 +7,26 @@ import PropertiesFilters from '@/components/properties/properties-filters';
 import PropertiesHeading from '@/components/properties/properties-heading';
 import PropertiesResults from '@/components/properties/properties-results';
 import {
+  initialPropertiesFilters,
+  propertiesPerBatch,
+} from '@/lib/constants';
+import {
   getFiltersFromSearchParams,
   getMatchingProperties,
   getSortOrderFromSearchParams,
-  initialPropertiesFilters,
   parseLocalizedNumber,
-  propertiesPerBatch,
   updateSortSearchParam,
   updateFilterSearchParams,
-  type PropertySortOrder,
-  type ResettablePropertyFilter,
-  type UpdatePropertyFilter,
-  type UpdateRangeFilter,
-} from '@/lib/properties-search';
-import type { PropertyFilters } from '@/types';
+} from '@/lib/utils';
+import type {
+  PropertyFilters,
+  PropertySortOrder,
+  ResettablePropertyFilter,
+  UpdatePropertyFilter,
+  UpdateRangeFilter,
+} from '@/types';
 
-function PropertiesPageContent() {
+function PropertiesPage() {
   const searchParams = useSearchParams();
   const initialSearchParams = searchParams.toString();
   const [filters, setFilters] = useState(() =>
@@ -251,7 +255,7 @@ function PropertiesPageContent() {
   };
 
   const isDefaultSearch =
-    appliedFilters.dealType === 'فروش' &&
+    appliedFilters.dealType === 'all' &&
     appliedFilters.kind === 'all' &&
     appliedFilters.neighborhood === 'all' &&
     !appliedFilters.minimumPrice &&
@@ -271,7 +275,7 @@ function PropertiesPageContent() {
           <Breadcrumb
             items={[{ label: 'خانه', href: '/' }, { label: 'جستجوی ملک' }]}
           />
-          <PropertiesHeading />
+          <PropertiesHeading title='ملک‌های موجود در سنقر' />
         </div>
 
         <div className='grid items-start gap-5 md:grid-cols-[320px_minmax(0,1fr)]'>
@@ -355,10 +359,10 @@ function PropertiesPageContent() {
   );
 }
 
-export default function PropertiesPage() {
+export default function Page() {
   return (
     <Suspense fallback={<main className='flex-1 bg-sand' />}>
-      <PropertiesPageContent />
+      <PropertiesPage />
     </Suspense>
   );
 }

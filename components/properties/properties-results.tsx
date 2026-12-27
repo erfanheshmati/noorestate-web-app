@@ -1,19 +1,15 @@
 'use client';
 
 import { FilterIcon } from '@/components/icons/filter-icon';
+import { propertySortOptions } from '@/lib/constants';
 import type {
+  PropertyFilters,
   PropertySortOrder,
   ResettablePropertyFilter,
-} from '@/lib/properties-search';
-import type { PropertyFilters, SearchProperty } from '@/types';
+  SearchProperty,
+} from '@/types';
 import PropertiesCards from './properties-cards';
 import { IoChevronDown, IoSwapVerticalOutline } from 'react-icons/io5';
-
-const sortOptions = [
-  { value: 'recent', label: 'جدیدترین' },
-  { value: 'price-descending', label: 'گران‌ترین' },
-  { value: 'price-ascending', label: 'ارزان‌ترین' },
-] as const satisfies readonly { value: PropertySortOrder; label: string }[];
 
 export default function PropertiesResults({
   resultCount,
@@ -60,7 +56,7 @@ export default function PropertiesResults({
             <IoSwapVerticalOutline aria-hidden='true' className='size-4' />
             مرتب سازی:
           </span>
-          {sortOptions.map((option) => {
+          {propertySortOptions.map((option) => {
             const isSelected = option.value === sortOrder;
             return (
               <button
